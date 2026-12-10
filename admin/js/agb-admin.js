@@ -145,15 +145,15 @@ jQuery(document).ready(function ($) {
 		$('#agb-generated-flag').val('1');
 		$('#agb-hide-featured').val('1');
 
-		// --- Category: check matching checkbox in native Categories metabox --
-		var catId = parseInt($('#agb-category').val(), 10);
-		if (catId > 0) {
-			var $catCheckbox = $('#in-category-' + catId);
-			if ($catCheckbox.length) {
-				// Uncheck all first, then check the chosen one
-				$('input[name="post_category[]"]').prop('checked', false);
-				$catCheckbox.prop('checked', true).trigger('change');
-			}
+		// --- Categories: mirror all selected into native Categories metabox --
+		var selectedCats = $('.agb-cat-checkbox:checked').map(function () {
+			return parseInt($(this).val(), 10);
+		}).get();
+		if (selectedCats.length) {
+			$('input[name="post_category[]"]').prop('checked', false);
+			$.each(selectedCats, function (i, id) {
+				$('#in-category-' + id).prop('checked', true).trigger('change');
+			});
 		}
 
 		// --- Also try JS-based hide featured image (visual feedback) ---------
